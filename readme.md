@@ -120,7 +120,7 @@ bench('lots of allocations', () => {
 
 ### gc impact and memory usage
 
-For runtimes that provide manual garbage collection or offer access to javscript vm heap usage metrics, additional row will be shown with garbage collection timings or/and estimated heap usage.
+For runtimes that provide manual garbage collection or offer access to javascript vm heap usage metrics, additional row will be shown with garbage collection timings or/and estimated heap usage.
 
 ```js
 ------------------------------------------- -------------------------------
