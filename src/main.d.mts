@@ -67,12 +67,12 @@ interface k_options {
 
 // ---
 export function do_not_optimize(v: any): void;
-export function bench(name: string, fn: () => any): B;
 export function bench(gen: (state: k_state) => Gen): B;
 export function bench(iter: (state: k_iter & k_state) => any): B;
+export function bench(fn: () => any): B;
 export function bench(name: string, gen: (state: k_state) => Gen): B;
 export function bench(name: string, iter: (state: k_iter & k_state) => any): B;
-export function bench(fn: () => any): B;
+export function bench(name: string, fn: () => any): B;
 
 export function group(name: string, f: () => Promise<any>): Promise<void>;
 export function group(name: string, f: () => any): void;
