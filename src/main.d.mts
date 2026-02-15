@@ -1,11 +1,11 @@
 type Gen = Generator<() => any, void, undefined> | AsyncGenerator<() => any, void, undefined>;
 type Color = 'red' | 'cyan' | 'white' | 'green' | 'yellow' | 'magenta' | 'blue' | 'black' | 'gray';
 
-export function measure(fn: () => any, opts?: k_options): Promise<stats>;
 export function measure(gen: (state: k_statefree) => Gen, opts?: k_options): Promise<stats>;
 export function measure(iter: (state: k_iter & k_statefree) => any, opts?: k_options): Promise<stats>;
 export function measure<T extends Record<string, any>>(gen: (state: k_statefull<T>) => Gen, opts: k_args<T>): Promise<stats>;
 export function measure<T extends Record<string, any>>(iter: (state: k_iter & k_statefull<T>) => any, opts: k_args<T>): Promise<stats>;
+export function measure(fn: () => any, opts?: k_options): Promise<stats>;
 
 interface k_state {
   get(name: string): any;
@@ -66,27 +66,27 @@ interface k_options {
 }
 
 // ---
-export function bench(fn: () => any): B;
 export function do_not_optimize(v: any): void;
 export function bench(name: string, fn: () => any): B;
 export function bench(gen: (state: k_state) => Gen): B;
 export function bench(iter: (state: k_iter & k_state) => any): B;
 export function bench(name: string, gen: (state: k_state) => Gen): B;
 export function bench(name: string, iter: (state: k_iter & k_state) => any): B;
+export function bench(fn: () => any): B;
 
-export function group(f: () => any): void;
-export function compact(f: () => any): void;
-export function summary(f: () => any): void;
-export function boxplot(f: () => any): void;
-export function barplot(f: () => any): void;
-export function lineplot(f: () => any): void;
+export function group(name: string, f: () => Promise<any>): Promise<void>;
 export function group(name: string, f: () => any): void;
 export function group(f: () => Promise<any>): Promise<void>;
 export function compact(f: () => Promise<any>): Promise<void>;
 export function summary(f: () => Promise<any>): Promise<void>;
 export function boxplot(f: () => Promise<any>): Promise<void>;
 export function barplot(f: () => Promise<any>): Promise<void>;
-export function group(name: string, f: () => Promise<any>): Promise<void>;
+export function group(f: () => any): void;
+export function compact(f: () => any): void;
+export function summary(f: () => any): void;
+export function boxplot(f: () => any): void;
+export function barplot(f: () => any): void;
+export function lineplot(f: () => any): void;
 
 export function run(opts?: {
   throw?: boolean;
@@ -134,9 +134,9 @@ interface trial {
 }
 
 export class B {
-  constructor(name: string, fn: () => any);
   constructor(name: string, gen: (state: k_state) => Gen);
   constructor(name: string, iter: (state: k_iter & k_state) => any);
+  constructor(name: string, fn: () => any);
 
   args(values: any[]): this;
   compact(bool?: boolean): this;

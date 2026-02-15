@@ -11,11 +11,11 @@ export function iter(iter: (state: k_iter & k_statefree) => any, opts?: k_option
 export function generator<T extends Record<string, any>>(gen: (state: k_statefull<T>) => Gen, opts: k_args<T>): Promise<stats>;
 export function iter<T extends Record<string, any>>(iter: (state: k_iter & k_statefull<T>) => any, opts: k_args<T>): Promise<stats>;
 
-export function measure(fn: () => any, opts?: k_options): Promise<stats>;
 export function measure(gen: (state: k_statefree) => Gen, opts?: k_options): Promise<stats>;
 export function measure(iter: (state: k_iter & k_statefree) => any, opts?: k_options): Promise<stats>;
 export function measure<T extends Record<string, any>>(gen: (state: k_statefull<T>) => Gen, opts: k_args<T>): Promise<stats>;
 export function measure<T extends Record<string, any>>(iter: (state: k_iter & k_statefull<T>) => any, opts: k_args<T>): Promise<stats>;
+export function measure(fn: () => any, opts?: k_options): Promise<stats>;
 
 interface k_statefree {
   get(name: string): undefined;
