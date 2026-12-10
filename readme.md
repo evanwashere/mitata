@@ -516,6 +516,8 @@ bench(function* () {
 });
 ```
 
+Calls to `do_not_optimize` inside the benchmark are included in the measured time. Calling it on every iteration of a tight loop can add significant overhead compared to the work being measured. If one accumulated result is sufficient to make the work observable, consider passing that result to `do_not_optimize` once at the end of the loop instead. Accumulating the result adds work of its own and may change which optimizations the JIT can perform, so make sure the benchmark still measures the intended operation.
+
 ### garbage collection pressure
 
 For benchmarks involving significant memory allocations, controlling garbage collection frequency can improve results consistency.
